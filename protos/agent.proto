@@ -1,0 +1,23 @@
+syntax = "proto3";
+package dnaair.agent.v1;
+
+service Agent {
+    rpc StartSession(StartSessionReq) returns (StartSessionReply);
+    rpc EndSession(EndSessionReq) returns (EndSessionReply);
+}
+
+message StartSessionReq {
+    bytes client_pubkey = 1;
+}
+
+message StartSessionReply {
+    bytes sealed_pass = 1;
+}
+
+message EndSessionReq {
+    string id = 1;
+}
+
+message EndSessionReply {
+    string message = 1;
+}
