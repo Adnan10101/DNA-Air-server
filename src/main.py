@@ -15,19 +15,13 @@ from src.agent import (
 from src.schema import (
     ReedemToken
 )
+from src.conf import TOKEN_TTL_S, MACHINES
 
 
 app = FastAPI(title="DNA Air", dependencies=[Depends(current_user)])
 
 
-# hardcoded stuff, will change later
-MACHINES = [
-    {"id": "1234", "name": "laptop non gpu","ip":"10.8.0.2","engine":"terminal"}, 
-    {"id": "4567", "name": "laptop gpu","ip":"10.8.0.3","engine":"rustdesk"}
-]
 
-# will change later
-TOKEN_TTL_S = 180
 sessions = {} 
 pending_tokens = {} 
 
@@ -76,7 +70,7 @@ def redeem_token(body: ReedemToken, user: dict = Depends(current_user)):
     machine = next((m for m in MACHINES if m["id"] == s['machine_id']), None)
 
     try:
-        res = agent_handler(body.client_public_key, machine["ip"])
+        res = agent_handler(body.client_public_key, machine["ip"], machine["port"])
     except grpc.RpcError as e:
         print(f"agent call failed: {e.code()} {e.details()}", flush=True)
         raise HTTPException(status_code=502, detail="agent unreachable")

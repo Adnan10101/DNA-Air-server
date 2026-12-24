@@ -3,14 +3,12 @@ import hmac
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, Header, Request
 import hashlib
-import secrets
+from src.conf import ADMIN_GROUP
 import time
 import uuid
 
 load_dotenv()
 
-# might need to change logic
-ADMIN_GROUP = "dna-air-admins"
 
 def current_user(request: Request) -> dict:
     username = request.headers.get("x-authentik-username")
